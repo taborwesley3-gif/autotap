@@ -800,8 +800,6 @@ function v21() --[[ beginRound ]] -- line: 404
             arena = v5.Arena,
             sound = sound,
             templates = v5.Templates,
-            -- Restrict auto-play to this exact Roblox username.
-            autoPerfect = string.lower(LocalPlayer.Name) == "falenionvel"
         }
     )
     ContextActionService:BindActionAtPriority(
@@ -1123,8 +1121,9 @@ function t_3.PerfectHit(arg29) -- line: 478
     end
 
     -- Admin auto-play: detect each pass through the green zone, snap to its
+    -- Auto-play: detect each pass through the green zone, snap to its
     -- center, then use the normal tap handler for a guaranteed Perfect.
-    if arg29.autoPerfect then
+    do
         local previousPosition = v64
         local autoConnection
         autoConnection = RunService.RenderStepped:Connect(function()
